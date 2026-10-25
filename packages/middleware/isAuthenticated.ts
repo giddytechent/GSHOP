@@ -1,45 +1,72 @@
-import { NextFunction, Response } from 'express';
-import jwt from 'jsonwebtoken';
+import { NextFunction, Response } from "express";
+import jwt from "jsonwebtoken";
 import prisma from "database";
+import { AuthError } from "@repo/error-handler";
 
-const isAuthenticated = async (
-  req: any,
-  res: Response,
-  next: NextFunction
-) => {
+export const isAuthenticated = async (req: any, res: Response, next: NextFunction) => {
   try {
-    const token = req.cookies.access_token || req.headers.authorization?.split(" ")[1]
+    const token =
+      req.cookies["access_token"] ||
+      req.cookies["seller-access-token"] ||
+      req.headers.authorization?.split(" ")[1];
 
-    if(!token){
-        return res.status(401).json({message: "Unauthorized! Token missing."})
+    if (!token) {
+      return res.status(401).json({ message: "Unauthorized! Token missing." });
     }
 
     // Verify Token
     const decoded = jwt.verify(token, process.env.JWT_ACCESS_TOKEN_SECRET!) as {
-        id: string
-        role: "user" | "seller"
+      id: string;
+      role: "user" | "seller";
+    };
+
+    if (!decoded) {
+      return res.status(401).json({
+        message: "Unauthorized! Invalid token",
+      });
     }
 
-    if(!decoded){
-        return res.status(401).json({
-            message: "Unauthorized! Invalid token"
-        })
+    let account;
+
+    if (decoded.role === "user") {
+      account = await prisma.users.findUnique({
+        where: { id: decoded.id },
+      });
+      req.user = account;
+    } else if (decoded.role === "seller") {
+      account = await prisma.sellers.findUnique({
+        where: { id: decoded.id },
+        include: { shop: true },
+      });
+      req.user = account;
     }
 
-    const userAccount = await prisma.users.findUnique({ where: {id: decoded.id}})
-
-    req.user = userAccount
-
-    if(!userAccount){
-        return res.status(401).json({ message: "Account not found!"})
+    if (!account) {
+      return res.status(401).json({ message: "Account not found!" });
     }
 
-    return next()
+    req.role = decoded.role
+
+    return next();
   } catch (error) {
     return res.status(401).json({
-        message: "Unauthorized! Token expired or invalid."
-    })
+      message: "Unauthorized! Token expired or invalid.",
+    });
   }
-}; 
+};
 
-export default isAuthenticated
+
+
+export const isSeller = (req: any, res: Response, next: NextFunction) => {
+  if (req.role !== "seller") {
+    return next(new AuthError("Access denied: seller only"));
+  }
+  next()
+};
+
+export const isUser = (req: any, res: Response, next: NextFunction) => {
+  if (req.role !== "user") {
+    return next(new AuthError("Access denied: seller only"));
+  }
+  next()
+};

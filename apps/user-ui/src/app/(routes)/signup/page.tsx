@@ -106,8 +106,8 @@ export default function Signup() {
   };
 
   const resendOtp = () => {
-    if(userData){
-        signupMutation.mutate(userData)
+    if (userData) {
+      signupMutation.mutate(userData);
     }
   };
 
@@ -212,6 +212,14 @@ export default function Signup() {
               >
                 {signupMutation.isPending ? "Signing up..." : "Sign Up"}
               </button>
+
+              {signupMutation.isError &&
+                signupMutation.error instanceof AxiosError && (
+                  <p className="text-red-500 text-sm mt-2">
+                    {signupMutation.error.response?.data?.message ||
+                      signupMutation.error.message}
+                  </p>
+                )}
             </form>
           ) : (
             <div>
@@ -243,7 +251,9 @@ export default function Signup() {
               </button>
               <p className="text-center text-gray-700 text-sm mt-4">
                 {canResend ? (
-                  <button type="button" onClick={() => resendOtp()}>Resend OTP</button>
+                  <button type="button" onClick={() => resendOtp()}>
+                    Resend OTP
+                  </button>
                 ) : (
                   `Resend OTP in ${timer}s`
                 )}

@@ -9,7 +9,7 @@ const app = express()
 
 app.use(
     cors({
-        origin: ["http://localhost:3002"],
+        origin: ["http://localhost:3002", "http://localhost:3000"],
         allowedHeaders: ["Authorization", "Content-Type"],
         credentials: true
     })

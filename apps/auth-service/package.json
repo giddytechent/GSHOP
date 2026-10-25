@@ -33,9 +33,10 @@
     "express": "^5.2.1",
     "ioredis": "^6.0.0",
     "jsonwebtoken": "^9.0.3",
+    "middleware": "workspace:*",
     "nodemailer": "^10.0.0",
+    "stripe": "^23.0.0",
     "swagger-autogen": "^2.23.7",
-    "swagger-ui-express": "^5.0.1",
-    "middleware": "workspace:*"
+    "swagger-ui-express": "^5.0.1"
   }
 }

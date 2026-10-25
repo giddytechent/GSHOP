@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Poppins, Roboto } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
-import Providers from "./configs/providers";
-
-const roboto = Roboto({
-  subsets: ["latin"],
-  weight:["100","200","300","400","500","600","700","800","900"],
-  variable: "--font-roboto"
-});
+import Providers from "../configs/providers";
 
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["100","200","300","400","500","600","700","800","900"],
-  variable: "--font-poppins"
-})
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-poppins",
+});
 
 export const metadata: Metadata = {
   title: "Gshop Seller",
@@ -23,11 +17,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en"
-       className={`${roboto.variable} ${poppins.variable}`}
-    >
-      <body>
+    <html lang="en" className={`${poppins.variable}`}>
+      <body className="min-f-screen bg-slate-900 font-sans antialiased">
         <Providers>
           {/* <Header /> */}
           {children}

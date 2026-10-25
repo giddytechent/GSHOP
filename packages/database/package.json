@@ -11,7 +11,8 @@
   "scripts": {
     "db:generate": "prisma generate",
     "db:studio": "prisma studio",
-    "contract:emit": "prisma generate"
+    "contract:emit": "prisma generate",
+    "check-types": "tsc --noEmit"
   },
   "dependencies": {
     "@prisma/client": "6.15.0",
