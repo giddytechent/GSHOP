@@ -134,7 +134,7 @@ export const loginUser = async (
   }
 };
 
-// Refresh user token
+// Refresh token
 export const refreshToken = async (
   req: any,
   res: Response,
@@ -336,6 +336,22 @@ export const verifySeller = async (
       },
     });
 
+    const accessToken = jwt.sign(
+      { id: seller.id, role: "seller" },
+      process.env.JWT_ACCESS_TOKEN_SECRET as string,
+      { expiresIn: "15m" },
+    );
+    const refreshToken = jwt.sign(
+      { id: seller.id, role: "seller" },
+      process.env.JWT_REFRESH_TOKEN_SECRET as string,
+      { expiresIn: "7d" },
+    );
+
+    res.clearCookie("access_token");
+    res.clearCookie("refresh_token");
+    setCookie(res, "seller-refresh-token", refreshToken);
+    setCookie(res, "seller-access-token", accessToken);
+
     res
       .status(201)
       .json({ seller, message: "Seller registered successfully!" });
@@ -346,21 +362,19 @@ export const verifySeller = async (
 
 // create a new shop
 export const createShop = async (
-  req: Request,
+  req: any,
   res: Response,
   next: NextFunction,
 ) => {
   try {
-    const { name, bio, address, opening_hours, website, category, sellerId } =
-      req.body;
+    const { name, bio, address, opening_hours, website, category } = req.body;
     if (
       !name ||
       !bio ||
       !address ||
       !opening_hours ||
       !website ||
-      !category ||
-      !sellerId
+      !category
     ) {
       return next(new ValidationError("All fields are required!"));
     }
@@ -372,7 +386,7 @@ export const createShop = async (
       opening_hours,
       website,
       category,
-      sellerId,
+      sellerId: req.seller.id,
     };
 
     if (website && website.trim() === "") {
@@ -394,20 +408,14 @@ export const createShop = async (
 
 // create payment connect account Link
 export const createStripeConnectionLink = async (
-  req: Request,
+  req: any,
   res: Response,
   next: NextFunction,
 ) => {
   try {
-    const { sellerId } = req.body;
-
-    if (!sellerId) {
-      return next(new ValidationError("Seller ID is required!"));
-    }
-
     const seller = await prisma.sellers.findUnique({
       where: {
-        id: sellerId,
+        id: req.seller.id,
       },
     });
 
@@ -427,7 +435,7 @@ export const createStripeConnectionLink = async (
 
     await prisma.sellers.update({
       where: {
-        id: sellerId,
+        id: seller.id,
       },
       data: {
         stripeId: account.id,
@@ -436,8 +444,8 @@ export const createStripeConnectionLink = async (
 
     const accountLink = await stripe.accountLinks.create({
       account: account.id,
-      refresh_url: `http://localhost:3000/sucess`,
-      return_url: `http://localhost:3000/sucess`,
+      refresh_url: `http://localhost:3000/success`,
+      return_url: `http://localhost:3000/success`,
       type: "account_onboarding",
     });
 
@@ -500,7 +508,7 @@ export const loginSeller = async (
   }
 };
 
-// get logged in seller
+// get logged in seller.
 export const getSeller = async (
   req: any,
   res: Response,

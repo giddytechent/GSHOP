@@ -21,6 +21,7 @@ export default function CreateShop({
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_SERVER_URI}/api/create-shop`,
         data,
+        { withCredentials: true },
       );
       return response.data;
     },

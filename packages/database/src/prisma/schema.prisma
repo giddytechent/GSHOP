@@ -20,6 +20,16 @@ model Images {
   shops   shops?  @relation(fields: [shopId], references: [id])
 }
 
+model ProductImage {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  file_id   String
+  url       String
+  productId String   @db.ObjectId
+  product   products @relation(fields: [productId], references: [id])
+
+  @@map("product_images")
+}
+
 model Users {
   id          String        @id @default(auto()) @map("_id") @db.ObjectId
   name        String
@@ -63,6 +73,7 @@ model shops {
   sellers       sellers       @relation(fields: [sellerId], references: [id])
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
+  products      products[]
 }
 
 model sellers {
@@ -73,11 +84,91 @@ model sellers {
   country      String
   password     String
   stripeId     String?
-  shop         shops?  
+  shop         shops?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
-  shopId       String?  @db.ObjectId
-  shopsId      String?  @db.ObjectId
 }
 
+model site_config {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  categories    String[]
+  subCategories Json
+}
 
+model discount_codes {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  public_name   String
+  discountType  String
+  discountValue Float
+  discountCode  String   @unique
+  sellerId      String   @db.ObjectId
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+enum productStatus {
+  Active
+  Pending
+  Draft
+}
+
+model products {
+  id                    String         @id @default(auto()) @map("_id") @db.ObjectId
+  title                 String
+  short_description     String
+  detailed_description  String
+  warranty              String?
+  custom_specifications Json?
+  slug                  String         @unique
+  tags                  String[]
+  brand                 String?
+  video_url             String?
+  category              String
+  colors                String[]
+  sizes                 String[]
+  discountCodes         String[]       @db.ObjectId
+  stock                 Int
+  sale_price            Float
+  regular_price         Float
+  ratings               Float          @default(5)
+  subCategory           String
+  customProperties      Json
+  images                ProductImage[]
+  starting_date         DateTime?
+  ending_date           DateTime?
+  isDeleted             Boolean?       @default(false)
+  cashOnDelivery        String?
+  status                productStatus  @default(Active)
+  deletedAt             DateTime?
+  createdAt             DateTime       @default(now())
+  updatedAt             DateTime       @updatedAt
+  shopId                String         @db.ObjectId
+  Shop                  shops          @relation(fields: [shopId], references: [id])
+  totalSales            Int            @default(0)
+}
+
+model userAnalytics {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String   @unique @db.ObjectId
+  lastVisited DateTime
+  actions     Json[]
+  country     String?
+  city        String?
+  device      String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model productAnalytic {
+  id           String    @id @default(auto()) @map("_id") @db.ObjectId
+  productId    String    @unique @db.ObjectId
+  shopId       String?   @db.ObjectId
+  views        Int       @default(0)
+  cartAdds     Int       @default(0)
+  wishlistAdds Int       @default(0)
+  purchases    Int       @default(0)
+  lastVisited  DateTime?
+  lastViewedAt DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}

@@ -1,58 +1,34 @@
 
-import * as React from "react";
-
-type GShopLogoProps = {
-  width?: number;
-  className?: string;
+type GIconProps = {
+  size?: number;
   color?: string;
+  strokeWidth?: number;
+  className?: string;
 };
 
-export default function Logo({
-  width = 160,
-  className,
+export default function GIcon({
+  size = 24,
   color = "currentColor",
-}: GShopLogoProps) {
+  strokeWidth = 2,
+  className,
+}: GIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 220 56"
-      width={width}
-      height={(width * 56) / 220}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
       className={className}
       role="img"
-      aria-label="GSHOP"
-      fill="none"
+      aria-label="G icon"
     >
-      {/* Starburst-inspired mark */}
-      <g transform="translate(28 28)" fill={color}>
-        <path d="
-          M 0 -25
-          C 3 -11, 5 -5, 25 0
-          C 5 5, 3 11, 0 25
-          C -3 11, -5 5, -25 0
-          C -5 -5, -3 -11, 0 -25 Z
-        " />
-        <path d="
-          M 17 -17
-          C 12 -8, 8 -4, 0 0
-          C 8 4, 12 8, 17 17
-          C 13 8, 9 4, 0 0
-          C 9 -4, 13 -8, 17 -17 Z
-        " />
-      </g>
-
-      {/* Wordmark */}
-      <text
-        x="62"
-        y="38"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontSize="31"
-        fontWeight="800"
-        letterSpacing="-1.4"
-        fill={color}
-      >
-        GSHOP
-      </text>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M16 8.5A5 5 0 1 0 17 12h-5" />
     </svg>
   );
 }

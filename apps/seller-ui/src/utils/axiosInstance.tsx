@@ -1,7 +1,4 @@
 import axios from "axios";
-import { error } from "console";
-import { refresh } from "next/cache";
-import { config } from "process";
 
 const axiosInstance = axios.create({
     baseURL: process.env.NEXT_PUBLIC_SERVER_URI,

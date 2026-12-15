@@ -1,0 +1,23 @@
+{
+  "name": "kafka-service",
+  "version": "1.0.0",
+  "description": "kafka service for gshop",
+  "main": "index.ts",
+  "scripts": {
+    "dev": "tsx --env-file=.env --watch src/index.ts",
+    "check-types": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "kafka": "workspace:*",
+    "database": "workspace:*"
+  },
+  "devDependencies": {
+     "@repo/typescript-config": "workspace:*",
+     "tsx": "^4.23.13",
+     "@types/node": "^24.0.0"
+  }
+}

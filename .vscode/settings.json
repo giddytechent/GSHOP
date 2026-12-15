@@ -1,0 +1,12 @@
+{
+  "tailwindCSS.experimental.configFile": {
+    "apps/seller-ui/src/app/globals.css": [
+      "apps/seller-ui/src/**",
+      "packages/ui/src/**"
+    ],
+    "apps/user-ui/src/app/globals.css": [
+      "apps/user-ui/src/**",
+      "packages/ui/src/**"
+    ]
+  }
+}

@@ -4,7 +4,13 @@ import axiosInstance from "@/utils/axiosInstance";
 // Fetch user data from API
 const fetchUser = async () => {
     const response = await axiosInstance.get("/api/logged-in-user")
-    return response.data.user
+    const user = response.data?.user
+
+    if (user === undefined) {
+        throw new Error("The logged-in-user API response did not include a user.")
+    }
+
+    return user
 }
 
 export default function useUser() {

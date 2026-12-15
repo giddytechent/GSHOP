@@ -67,6 +67,7 @@ export default function Signup() {
           ...sellerData,
           otp: otp.join(""),
         },
+        { withCredentials: true },
       );
       return response.data;
     },
@@ -112,6 +113,7 @@ export default function Signup() {
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_SERVER_URI}/api/create-stripe-link`,
         { sellerId },
+        { withCredentials: true },
       );
 
       if (response.data.url) {
@@ -344,10 +346,10 @@ export default function Signup() {
             <h3 className="text-2xl font-semibold">Withdraw Method</h3>
             <br />
             <button
-              className="w-full m-auto flex items-center justify-center gap-3 text-lg bg-[#334155] text-white py-2 rounded-lg"
+              className="w-full m-auto flex items-center justify-center gap-1 text-lg bg-[#334155] text-white py-2 rounded-lg"
               onClick={connectStripe}
             >
-              Connect <StripeLogo width={40} color="#635BFF" />
+              Connect <StripeLogo width={60} color="#635BFF" />
             </button>
           </div>
         )}

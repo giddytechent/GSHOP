@@ -3,8 +3,8 @@ import cors from "cors"
 import proxy from "express-http-proxy"
 import morgan from "morgan"
 import rateLimit from "express-rate-limit"
-import swaggerUi from "swagger-ui-express"
 import cookieParser from "cookie-parser"
+import initializeSiteConfig from "./libs/initializeSiteConfig.js"
 
 const app = express()
 
@@ -37,7 +37,9 @@ app.get('/gateway-health', (req, res) => {
     res.send({ message: 'Welcome to api-gateway' })
 })
 
+app.use("/product", proxy("http://localhost:6002"))
 app.use("/", proxy("http://localhost:6001"))
+
 
 app.use((err:any, req:Request, res:Response, next:NextFunction)=>{
     console.log(err)
@@ -48,9 +50,11 @@ const start = async () => {
     try {
         app.listen(8080, () => {
             console.log("Api gateway service is running at http://localhost:8080/api")
+            initializeSiteConfig()
+            console.log("Site config initialized successfully!")
         })
     } catch (error) {
-        console.log(error)
+        console.error("Failed to initialize site config",error)
         process.exit(1)
     }
 }

@@ -38,7 +38,7 @@ export const isAuthenticated = async (req: any, res: Response, next: NextFunctio
         where: { id: decoded.id },
         include: { shop: true },
       });
-      req.user = account;
+      req.seller = account;
     }
 
     if (!account) {
@@ -66,7 +66,7 @@ export const isSeller = (req: any, res: Response, next: NextFunction) => {
 
 export const isUser = (req: any, res: Response, next: NextFunction) => {
   if (req.role !== "user") {
-    return next(new AuthError("Access denied: seller only"));
+    return next(new AuthError("Access denied: user only"));
   }
   next()
 };

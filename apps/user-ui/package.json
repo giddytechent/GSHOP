@@ -16,7 +16,11 @@
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "react-hook-form": "^7.89.0",
-    "sonner": "^2.0.8"
+    "sonner": "^2.0.8",
+    "ua-parser-js": "^2.0.11",
+    "zustand": "^5.1.0",
+    "kafka": "workspace:*"
+
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",
